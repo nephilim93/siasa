@@ -1,0 +1,29 @@
+uuid: 6506e47e-6eaf-49fa-9542-6f88fe866599
+langcode: es
+status: true
+dependencies:
+  config:
+    - field.storage.node.field_estado
+    - node.type.caja
+    - taxonomy.vocabulary.in_out_destroy
+id: node.caja.field_estado
+field_name: field_estado
+entity_type: node
+bundle: caja
+label: Estado
+description: ''
+required: false
+translatable: false
+default_value: {  }
+default_value_callback: ''
+settings:
+  handler: 'default:taxonomy_term'
+  handler_settings:
+    target_bundles:
+      in_out_destroy: in_out_destroy
+    sort:
+      field: name
+      direction: asc
+    auto_create: false
+    auto_create_bundle: ''
+field_type: entity_reference

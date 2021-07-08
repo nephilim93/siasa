@@ -1,0 +1,23 @@
+uuid: 6c26477d-47f8-4540-b3e9-8d1bbb0151c0
+langcode: es
+status: true
+dependencies:
+  config:
+    - field.storage.node.field_cajas_nuevas
+    - node.type.orden_de_servicio
+id: node.orden_de_servicio.field_cajas_nuevas
+field_name: field_cajas_nuevas
+entity_type: node
+bundle: orden_de_servicio
+label: 'Cajas Nuevas'
+description: ''
+required: false
+translatable: false
+default_value: {  }
+default_value_callback: ''
+settings:
+  min: null
+  max: null
+  prefix: ''
+  suffix: ''
+field_type: integer

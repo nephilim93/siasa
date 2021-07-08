@@ -1,0 +1,22 @@
+uuid: 138f1306-4d6a-4c00-9d46-652d5ee4d4a4
+langcode: es
+status: true
+dependencies:
+  module:
+    - system
+  theme:
+    - yorkshire
+_core:
+  default_config_hash: KHQIJ7Vfl25lTjzIc7qIvnuistt-Mw2O0kG4jCofmkI
+id: yorkshire_messages
+theme: yorkshire
+region: navbar_right_notifications
+weight: -5
+provider: null
+plugin: system_messages_block
+settings:
+  id: system_messages_block
+  label: 'Mensajes de estado'
+  provider: system
+  label_display: '0'
+visibility: {  }

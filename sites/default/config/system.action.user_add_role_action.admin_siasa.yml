@@ -1,0 +1,14 @@
+uuid: 2ab00d04-7bc9-42bc-9945-4ebc5cb23f78
+langcode: es
+status: true
+dependencies:
+  config:
+    - user.role.admin_siasa
+  module:
+    - user
+id: user_add_role_action.admin_siasa
+label: 'Añade el rol Admin Siasa al(los) usuario(s) seleccionado(s)'
+type: user
+plugin: user_add_role_action
+configuration:
+  rid: admin_siasa

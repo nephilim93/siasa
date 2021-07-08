@@ -1,0 +1,20 @@
+uuid: e50ab996-b168-4fca-8ac1-a64d0ee60e85
+langcode: es
+status: true
+dependencies:
+  theme:
+    - yorkshire
+_core:
+  default_config_hash: 13GQpeITIJsp1kyPniXtWZfyFH87vb1xxJCHifL4UeE
+id: yorkshire_local_actions
+theme: yorkshire
+region: content
+weight: -20
+provider: null
+plugin: local_actions_block
+settings:
+  id: local_actions_block
+  label: 'Acciones principales de la administración'
+  provider: core
+  label_display: '0'
+visibility: {  }

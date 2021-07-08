@@ -1,0 +1,19 @@
+uuid: 7bcb80eb-e76b-4e78-a341-06a0002f884b
+langcode: es
+status: true
+dependencies:
+  module:
+    - telephone
+    - user
+id: user.field_telefono
+field_name: field_telefono
+entity_type: user
+type: telephone
+settings: {  }
+module: telephone
+locked: false
+cardinality: 1
+translatable: true
+indexes: {  }
+persist_with_no_fields: false
+custom_storage: false

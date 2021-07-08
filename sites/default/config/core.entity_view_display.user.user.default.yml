@@ -1,0 +1,56 @@
+uuid: 47bc278e-e5cc-495c-9c95-f9c2479b203b
+langcode: es
+status: true
+dependencies:
+  config:
+    - field.field.user.user.field_csv
+    - field.field.user.user.field_direccion
+    - field.field.user.user.field_id
+    - field.field.user.user.field_rango_de_etiquetas
+    - field.field.user.user.field_telefono
+    - field.field.user.user.user_picture
+  module:
+    - address
+    - entity_reference_revisions
+    - telephone
+    - user
+_core:
+  default_config_hash: V51QPCKkgNREKtSmB9Iu2wmAMEpktVpnzklWaZV8UYo
+id: user.user.default
+targetEntityType: user
+bundle: user
+mode: default
+content:
+  field_direccion:
+    weight: 0
+    label: hidden
+    settings: {  }
+    third_party_settings: {  }
+    type: address_default
+    region: content
+  field_rango_de_etiquetas:
+    type: entity_reference_revisions_entity_view
+    weight: 4
+    label: above
+    settings:
+      view_mode: default
+      link: ''
+    third_party_settings: {  }
+    region: content
+  field_telefono:
+    weight: 2
+    label: above
+    settings:
+      title: ''
+    third_party_settings: {  }
+    type: telephone_link
+    region: content
+hidden:
+  entity_print_view_epub: true
+  entity_print_view_pdf: true
+  entity_print_view_word_docx: true
+  field_csv: true
+  field_id: true
+  langcode: true
+  member_for: true
+  user_picture: true

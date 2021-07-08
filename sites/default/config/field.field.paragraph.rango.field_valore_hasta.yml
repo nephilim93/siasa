@@ -1,0 +1,19 @@
+uuid: 2b42280f-d4c7-4ee8-948f-022822439763
+langcode: es
+status: true
+dependencies:
+  config:
+    - field.storage.paragraph.field_valore_hasta
+    - paragraphs.paragraphs_type.rango
+id: paragraph.rango.field_valore_hasta
+field_name: field_valore_hasta
+entity_type: paragraph
+bundle: rango
+label: Hasta
+description: ''
+required: false
+translatable: false
+default_value: {  }
+default_value_callback: ''
+settings: {  }
+field_type: string

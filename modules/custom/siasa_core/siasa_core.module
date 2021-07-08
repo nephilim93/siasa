@@ -1,0 +1,291 @@
+<?php
+
+use \Drupal\node\Entity\Node;
+use \Drupal\taxonomy\Entity\Term;
+use \Drupal\paragraphs\Entity\Paragraph;
+use \Drupal\Core\Entity\EntityInterface;
+use \Drupal\siasa_core\GaryFunctions;
+use \Drupal\node\NodeInterface;
+
+/**
+ * Implements hook_entity_presave().
+ */
+function siasa_core_entity_presave(EntityInterface $entity) {
+  $helper = new GaryFunctions;
+
+  switch ($entity->bundle()){
+
+    case 'user':
+      $changed_fields = $helper->entityHasChanged($entity);
+      if (!empty($changed_fields)) {
+        if (in_array('field_rango_de_etiquetas', $changed_fields)) {
+          $ranges = $entity->get('field_rango_de_etiquetas')->getValue();
+          $new_boxes = end($ranges);
+          $lower_limit = ltrim($new_boxes['subform']['field_valore_desde'][0]['value'], "0");
+          $upper_limit = ltrim($new_boxes['subform']['field_valore_hasta'][0]['value'], "0");
+          for ($i = $lower_limit; $i<=$upper_limit; $i++) {
+            $titulo_id = '';
+            if ($i < 100000) {
+              $titulo_id = "0" . $i;
+            }
+            else {
+              if ($i >= 500000 && $i <= 599999) {
+                $titulo_id = "0" . $i;
+              }
+              else {
+                $titulo_id = $i;
+              }
+            }
+            $box_exists = \Drupal::entityQuery('node')->condition('field_id', $titulo_id)->execute();
+            if (empty($box_exists)) {
+              $node = Node::create([
+                'type' => 'caja',
+                'field_id' => $titulo_id,
+                'title' => $titulo_id,
+                'uid' => $entity->id(),
+                'field_cliente' => [
+                  'target_id' => $entity->id()
+                ]
+              ]);
+              $node->save();
+            }
+          }
+        }
+      }
+    break;
+
+    default:
+    break;
+  }
+
+}
+
+/**
+ * Implements hook_entity_update().
+ */
+function siasa_core_entity_update(Drupal\Core\Entity\EntityInterface $entity) {
+  switch ($entity->bundle()) {
+    // Here you modify only your day content type
+    case 'user':
+      if (!$entity->get('field_csv')->isEmpty()) {
+        $fid = $entity->get('field_csv')->first()->getValue();
+        $file = \Drupal\file\Entity\File::load($fid['target_id']);
+        $file_path = file_create_url($file->getFileUri());
+        $absolute_path = \Drupal::service('file_system')->realpath(($file->getFileUri()));
+        $handle = fopen($absolute_path, "r");
+        // Load Taxonomies
+        $pisos = [];
+        $in_out_destroy = [];
+        $racks = [];
+        $locations = [];
+        $vid = 'piso';
+        $terms =\Drupal::entityTypeManager()->getStorage('taxonomy_term')->loadTree($vid);
+        foreach ($terms as $term) {
+          $pisos[$term->name] = $term->tid;
+        }
+        $vid = 'in_out_destroy';
+        $terms =\Drupal::entityTypeManager()->getStorage('taxonomy_term')->loadTree($vid);
+        foreach ($terms as $term) {
+          $in_out_destroy[$term->name] = $term->tid;
+        }
+        $vid = 'rack';
+        $terms =\Drupal::entityTypeManager()->getStorage('taxonomy_term')->loadTree($vid);
+        foreach ($terms as $term) {
+          $racks[$term->name] = $term->tid;
+        }
+        $vid = 'location';
+        $terms =\Drupal::entityTypeManager()->getStorage('taxonomy_term')->loadTree($vid);
+        foreach ($terms as $term) {
+          $locations[$term->name] = $term->tid;
+        }
+        for ($i = 0; $row = fgetcsv($handle ); ++$i) {
+          foreach ($row as $key => $value) {
+            //\Drupal::messenger()->addMessage('' . $value);
+            $values = explode(';', $value);
+            if (sizeof($values) > 2) {
+              $box_id = '';
+              $client_id = '';
+              $alternate_code = '';
+              $rack = '';
+              $floor = '';
+              $location = '';
+              $created_date = '';
+              $updated_date = '';
+              $status = '';
+
+              if (sizeof($values) == 12) {
+                $box_id = $values[0];
+                $client_id = $values[1];
+                $alternate_code = $values[2];
+                $rack = $values[5];
+                $floor = $values[6];
+                $location = $values[7];
+                $created_date = $values[8];
+                $updated_date = $values[9];
+                $status = $values[10];
+              }
+              else if (sizeof($values) == 10) {
+                
+                $box_id = $values[0];
+                if (substr($box_id, 0, 1) === "5") {
+                  $box_id = "0" . $values[0];
+                }
+                $client_id = $values[1];
+                $alternate_code = $values[2];
+                $rack = $values[3];
+                $floor = $values[4];
+                $location = $values[5];
+                $created_date = $values[6];
+                $updated_date = $values[7];
+                $status = $values[8];
+              }
+              else if (sizeof($values) == 7) {
+                $box_id = $values[0];
+                if (substr($box_id, 0, 1) === "5") {
+                  $box_id = "0" . $values[0];
+                }
+                $description = $values[1] . " " . $values[2] . " " . $values[3] . " " . $values[4] . " " . $values[5] . " " . $values[6];
+                $box_exists = \Drupal::entityQuery('node')->condition('field_id', $box_id)->execute();
+                $node_box = \Drupal::entityTypeManager()->getStorage('node')->loadMultiple($box_exists);
+                $node = reset($node_box);
+                $node->body = $description;
+                $node->save();
+                continue;
+              }
+              else if (sizeof($values) == 3) {
+                $box_id = $values[0];
+                if (substr($box_id, 0, 1) === "5") {
+                  $box_id = "0" . $values[0];
+                }
+                $updated_date = $values[1];
+                $description = $values[2];
+                $box_exists = \Drupal::entityQuery('node')->condition('field_id', $box_id)->execute();
+                $node_box = \Drupal::entityTypeManager()->getStorage('node')->loadMultiple($box_exists);
+                $node = reset($node_box);
+                if ($node instanceof NodeInterface) {
+                  $updated = strtotime(str_replace('/', '-', $updated_date));
+                  $node->body = $description;
+                  $node->changed = $updated;
+                  $node->save();
+                  continue;
+                }
+                else {
+                  \Drupal::logger('my_module')->notice($box_id);
+                  continue;
+                }
+              }
+              else {
+                $box_id = $values[0];
+                $client_id = $values[1];
+                $alternate_code = $values[2];
+                $rack = $values[4];
+                $floor = $values[5];
+                $location = $values[6];
+                $created_date = $values[7];
+                $updated_date = $values[8];
+                $status = $values[9];
+              }
+
+              $state = '';
+              $rack_number = '';
+              $floor_number = '';
+              $location_number = '';
+
+              if (!empty($in_out_destroy[$status])) {
+                $state = $in_out_destroy[$status];
+              }
+              else {
+                $term = Term::create([
+                  'name' => $status, 
+                  'vid' => 'in_out_destroy',
+                ]);
+                $saved_or_updated = $term->save();
+                $state = $term->id();
+              }
+              if (!empty($racks[$rack])) {
+                $rack_number = $racks[$rack];
+              }
+              else {
+                $term = Term::create([
+                  'name' => $rack, 
+                  'vid' => 'rack',
+                ]);
+                $saved_or_updated = $term->save();
+                $rack_number = $term->id();
+                $racks[$rack] = $term->id();
+              }
+              if (!empty($pisos[$floor])) {
+                $floor_number = $pisos[$floor];
+              }
+              else {
+                $term = Term::create([
+                  'name' => $floor, 
+                  'vid' => 'piso',
+                ]);
+                $saved_or_updated = $term->save();
+                $floor_number = $term->id();
+                $pisos[$floor] = $term->id();
+              }
+              if (!empty($locations[$location])) {
+                $location_number = $locations[$location];
+              }
+              else {
+                $term = Term::create([
+                  'name' => $location, 
+                  'vid' => 'location',
+                ]);
+                $saved_or_updated = $term->save();
+                $location_number = $term->id();
+                $locations[$location] = $term->id();
+              }
+              $box_exists = \Drupal::entityQuery('node')->condition('field_id', $box_id)->execute();
+              $node_box = \Drupal::entityTypeManager()->getStorage('node')->loadMultiple($box_exists);
+              $node = reset($node_box);
+              $created = strtotime(str_replace('/', '-', $created_date));
+              $updated = strtotime(str_replace('/', '-', $updated_date));
+              if ($node instanceof \Drupal\node\NodeInterface) {
+                $node->set('title', $box_id);
+                $node->set('field_cliente', [
+                  'target_id' => $entity->id()
+                ]);
+                $node->set('field_estado', [
+                  'target_id' => $state
+                ]);
+                $node->set('field_id', $box_id);
+                $node->set('field_id_cliente', $alternate_code);
+                $node->set('field_location', [
+                  'target_id' => $location_number
+                ]);
+                $node->set('field_piso', [
+                  'target_id' => $floor_number
+                ]);
+                $node->set('field_rack', [
+                  'target_id' => $rack_number
+                ]);
+                $node->set('uid', $entity->id());
+                $node->set('field_update_migracion', date('Y-m-d\TH:i:s', $updated));
+                $node->created = $created;
+                $node->changed = $updated;
+                $node->body = 
+                $node->save();
+              }
+            } else {
+              $box_id = $values[0];
+              $description = $values[1];
+              $box_exists = \Drupal::entityQuery('node')->condition('field_id', $box_id)->execute();
+              $node_box = \Drupal::entityTypeManager()->getStorage('node')->loadMultiple($box_exists);
+              $update_box = reset($node_box);
+              if (!empty($update_box)) {
+                $updated = $update_box->get('field_update_migracion')->first()->getValue();
+                $update_box->body = $description;
+                $update_box->changed = strtotime($updated['value']);
+                $update_box->save();
+              }
+            }
+          }
+        }
+        fclose($handle);
+      }
+      break;
+  }
+}

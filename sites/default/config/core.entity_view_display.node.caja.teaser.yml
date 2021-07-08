@@ -1,0 +1,73 @@
+uuid: 3a817ffc-cd9e-4ba0-8e7d-aff92b48dd3a
+langcode: es
+status: true
+dependencies:
+  config:
+    - core.entity_view_mode.node.teaser
+    - field.field.node.caja.body
+    - field.field.node.caja.field_cliente
+    - field.field.node.caja.field_estado
+    - field.field.node.caja.field_id
+    - field.field.node.caja.field_id_cliente
+    - field.field.node.caja.field_location
+    - field.field.node.caja.field_piso
+    - field.field.node.caja.field_rack
+    - field.field.node.caja.field_update_migracion
+    - node.type.caja
+  module:
+    - user
+id: node.caja.teaser
+targetEntityType: node
+bundle: caja
+mode: teaser
+content:
+  field_estado:
+    type: entity_reference_label
+    weight: 2
+    region: content
+    label: above
+    settings:
+      link: true
+    third_party_settings: {  }
+  field_id_cliente:
+    type: string
+    weight: 5
+    region: content
+    label: above
+    settings:
+      link_to_entity: false
+    third_party_settings: {  }
+  field_location:
+    type: entity_reference_label
+    weight: 1
+    region: content
+    label: above
+    settings:
+      link: true
+    third_party_settings: {  }
+  field_piso:
+    type: entity_reference_label
+    weight: 3
+    region: content
+    label: above
+    settings:
+      link: true
+    third_party_settings: {  }
+  field_rack:
+    type: entity_reference_label
+    weight: 4
+    region: content
+    label: above
+    settings:
+      link: true
+    third_party_settings: {  }
+hidden:
+  body: true
+  entity_print_view_epub: true
+  entity_print_view_pdf: true
+  entity_print_view_word_docx: true
+  field_cliente: true
+  field_id: true
+  field_update_migracion: true
+  langcode: true
+  links: true

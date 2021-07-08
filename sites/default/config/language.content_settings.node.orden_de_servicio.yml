@@ -1,0 +1,11 @@
+uuid: 87d33a55-b43f-44ac-9b1a-107de707642f
+langcode: es
+status: true
+dependencies:
+  config:
+    - node.type.orden_de_servicio
+id: node.orden_de_servicio
+target_entity_type_id: node
+target_bundle: orden_de_servicio
+default_langcode: site_default
+language_alterable: false

@@ -1,0 +1,14 @@
+uuid: f3fe86b2-102e-4a38-bd20-e84134c6af9a
+langcode: es
+status: true
+dependencies:
+  config:
+    - user.role.vero
+  module:
+    - user
+id: user_add_role_action.vero
+label: 'Añade el rol Vero al(los) usuario(s) seleccionado(s)'
+type: user
+plugin: user_add_role_action
+configuration:
+  rid: vero

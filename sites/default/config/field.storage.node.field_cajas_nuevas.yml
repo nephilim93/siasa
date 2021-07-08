@@ -1,0 +1,24 @@
+uuid: 5f70e3ff-86eb-472a-8d73-52dd2d077f18
+langcode: es
+status: true
+dependencies:
+  module:
+    - field_permissions
+    - node
+third_party_settings:
+  field_permissions:
+    permission_type: public
+id: node.field_cajas_nuevas
+field_name: field_cajas_nuevas
+entity_type: node
+type: integer
+settings:
+  unsigned: false
+  size: normal
+module: core
+locked: false
+cardinality: 1
+translatable: true
+indexes: {  }
+persist_with_no_fields: false
+custom_storage: false

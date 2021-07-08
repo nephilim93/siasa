@@ -1,0 +1,23 @@
+uuid: f457a531-9fb9-4102-9c45-555e9779b2ab
+langcode: es
+status: true
+dependencies:
+  config:
+    - field.storage.node.field_id_orden
+    - node.type.orden_de_servicio
+  module:
+    - serial
+id: node.orden_de_servicio.field_id_orden
+field_name: field_id_orden
+entity_type: node
+bundle: orden_de_servicio
+label: 'ID Orden'
+description: ''
+required: false
+translatable: false
+default_value:
+  -
+    value: 1
+default_value_callback: ''
+settings: {  }
+field_type: serial

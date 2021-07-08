@@ -1,0 +1,8 @@
+uuid: 2f143686-795a-4a67-bb7a-6eeeafa44e82
+langcode: es
+status: true
+dependencies: {  }
+name: 'In Out Destroy'
+vid: in_out_destroy
+description: ''
+weight: 0

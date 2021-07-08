@@ -1,0 +1,28 @@
+uuid: 10f831d5-5dd3-4ce4-9082-1828813d3216
+langcode: es
+status: true
+dependencies:
+  config:
+    - field.storage.node.field_cliente
+    - node.type.caja
+id: node.caja.field_cliente
+field_name: field_cliente
+entity_type: node
+bundle: caja
+label: Cliente
+description: ''
+required: false
+translatable: false
+default_value: {  }
+default_value_callback: ''
+settings:
+  handler: 'default:user'
+  handler_settings:
+    include_anonymous: true
+    filter:
+      type: _none
+    target_bundles: null
+    sort:
+      field: _none
+    auto_create: false
+field_type: entity_reference

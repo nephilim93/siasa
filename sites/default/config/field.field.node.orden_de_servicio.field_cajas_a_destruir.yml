@@ -1,0 +1,28 @@
+uuid: 3d3341e7-cd5c-4099-ae8f-47a019d94a62
+langcode: es
+status: true
+dependencies:
+  config:
+    - field.storage.node.field_cajas_a_destruir
+    - node.type.caja
+    - node.type.orden_de_servicio
+id: node.orden_de_servicio.field_cajas_a_destruir
+field_name: field_cajas_a_destruir
+entity_type: node
+bundle: orden_de_servicio
+label: 'Cajas a Destruir'
+description: ''
+required: false
+translatable: false
+default_value: {  }
+default_value_callback: ''
+settings:
+  handler: 'default:node'
+  handler_settings:
+    target_bundles:
+      caja: caja
+    sort:
+      field: _none
+    auto_create: false
+    auto_create_bundle: ''
+field_type: entity_reference

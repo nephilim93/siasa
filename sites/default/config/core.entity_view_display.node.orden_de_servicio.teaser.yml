@@ -1,0 +1,52 @@
+uuid: 3eba8c30-2152-4153-a31a-7f49566d326a
+langcode: es
+status: true
+dependencies:
+  config:
+    - core.entity_view_mode.node.teaser
+    - field.field.node.orden_de_servicio.body
+    - field.field.node.orden_de_servicio.field_autoriza
+    - field.field.node.orden_de_servicio.field_cajas_a_destruir
+    - field.field.node.orden_de_servicio.field_cajas_a_entregar
+    - field.field.node.orden_de_servicio.field_cajas_a_recoger
+    - field.field.node.orden_de_servicio.field_cajas_nuevas
+    - field.field.node.orden_de_servicio.field_cliente
+    - field.field.node.orden_de_servicio.field_contacto
+    - field.field.node.orden_de_servicio.field_fecha
+    - field.field.node.orden_de_servicio.field_id_orden
+    - node.type.orden_de_servicio
+  module:
+    - text
+    - user
+id: node.orden_de_servicio.teaser
+targetEntityType: node
+bundle: orden_de_servicio
+mode: teaser
+content:
+  body:
+    label: hidden
+    type: text_summary_or_trimmed
+    weight: 101
+    settings:
+      trim_length: 600
+    third_party_settings: {  }
+    region: content
+  links:
+    weight: 100
+    settings: {  }
+    third_party_settings: {  }
+    region: content
+hidden:
+  entity_print_view_epub: true
+  entity_print_view_pdf: true
+  entity_print_view_word_docx: true
+  field_autoriza: true
+  field_cajas_a_destruir: true
+  field_cajas_a_entregar: true
+  field_cajas_a_recoger: true
+  field_cajas_nuevas: true
+  field_cliente: true
+  field_contacto: true
+  field_fecha: true
+  field_id_orden: true
+  langcode: true

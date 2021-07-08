@@ -1,0 +1,9 @@
+uuid: 5c490c84-b528-45f9-bd90-790969ae75e2
+langcode: es
+status: true
+dependencies: {  }
+id: admin_siasa
+label: 'Admin Siasa'
+weight: 3
+is_admin: null
+permissions: {  }

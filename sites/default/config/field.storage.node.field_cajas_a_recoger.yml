@@ -1,0 +1,23 @@
+uuid: e839b3da-f539-4e14-b32b-082cb0a22691
+langcode: es
+status: true
+dependencies:
+  module:
+    - field_permissions
+    - node
+third_party_settings:
+  field_permissions:
+    permission_type: public
+id: node.field_cajas_a_recoger
+field_name: field_cajas_a_recoger
+entity_type: node
+type: entity_reference
+settings:
+  target_type: node
+module: core
+locked: false
+cardinality: -1
+translatable: true
+indexes: {  }
+persist_with_no_fields: false
+custom_storage: false

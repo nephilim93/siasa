@@ -1,0 +1,18 @@
+uuid: 8d3a8952-52d6-470c-a53f-215f85d263c9
+langcode: es
+status: true
+dependencies:
+  module:
+    - menu_ui
+third_party_settings:
+  menu_ui:
+    available_menus:
+      - main
+    parent: 'main:'
+name: 'Orden de Servicio'
+type: orden_de_servicio
+description: ''
+help: ''
+new_revision: true
+preview_mode: 1
+display_submitted: false

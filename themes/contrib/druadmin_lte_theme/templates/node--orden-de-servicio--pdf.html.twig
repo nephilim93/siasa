@@ -1,0 +1,109 @@
+<style>
+  .large-container {
+    position: relative;
+    padding-bottom: 200px;
+  }
+
+  .container-flex {
+    display: inline-block;
+    width: 100%;
+  }
+
+  .container-left {
+    width: 38%;
+    float: left;
+  }
+  .container-right {
+    width: 38%;
+    float: right;
+  }
+
+  article .field--name-title {
+    display: none;
+  }
+
+  .node__content {
+    display: inline-block;
+    width: 100%;
+    margin-bottom: 15px;
+  }
+
+  .field__label {
+    font-weight: bold;
+  }
+
+  .node__content .field {
+    float: left;
+    width: 15%;
+  }
+
+  .firmas {
+    position: absolute;
+    bottom: 0px;
+    display: inline-block;
+    width: 100%;
+  }
+
+  .firma-left {
+    width: 45%;
+    float: left;
+    padding-top: 10px;
+    justify-content: center;
+    border-top: 2px solid #000;
+  }
+
+  .firma-right {
+    width: 45%;
+    float: right;
+    padding-top: 10px;
+    justify-content: center;
+    border-top: 2px solid #000;
+  }
+
+</style>
+<div class="large-container">
+  <div class="container-flex">
+    <div class="container-left">
+      {{ content.field_fecha }}
+      <br>
+      {{ content.field_cliente }}
+      <br>
+      {{ content.field_contacto }}
+    </div>
+    <div class="container-right">
+      {{ content.field_id_orden }}
+      <br>
+      {{ content.field_autoriza }}
+    </div>
+  </div>
+
+  <div class="container">
+    {% if content.body|render|trim is not empty %}
+      <h2>Notas</h2>
+      {{ content.body }}
+    {% endif %}
+    {% if content.field_cajas_a_entregar|render|trim is not empty %}
+      <h2>Cajas a Entregar</h2>
+      {{ content.field_cajas_a_entregar }}
+    {% endif %}
+
+    {% if content.field_cajas_a_recoger|render|trim is not empty %}
+      <h2>Cajas a Recoger</h2>
+      {{ content.field_cajas_a_recoger }}
+    {% endif %}
+
+    {% if content.field_cajas_a_destruir|render|trim is not empty %}
+      <h2>Cajas a Destruir</h2>
+      {{ content.field_cajas_a_destruir }}
+    {% endif %}
+  </div>
+</div>
+
+<div class="firmas">
+  <div class="firma-left">
+    Siasa
+  </div>
+  <div class="firma-right">
+    {{ nombre_cliente }}
+  </div>
+</div>

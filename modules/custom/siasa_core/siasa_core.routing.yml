@@ -1,0 +1,21 @@
+siasa_core.import_ranges:
+  path: '/siasa/importar/rangos'
+  defaults:
+    _form: '\Drupal\siasa_core\Form\ImportRangesForm'
+    _title: 'Importar Rangos de Etiquetas'
+  requirements:
+    _permission: 'access content'
+siasa_core.generate_boxes:
+  path: '/siasa/generar/cajas'
+  defaults:
+    _form: '\Drupal\siasa_core\Form\GenerateBoxesForm'
+    _title: 'Generar Cajas'
+  requirements:
+    _permission: 'access content'
+siasa_core.import_boxes:
+  path: '/siasa/importar/cajas'
+  defaults:
+    _form: '\Drupal\siasa_core\Form\ImportBoxesForm'
+    _title: 'Importar Cajas'
+  requirements:
+    _permission: 'access content'

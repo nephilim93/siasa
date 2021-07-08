@@ -1,0 +1,14 @@
+uuid: a3cc506a-1e48-4171-9973-9b22b48c5d08
+langcode: es
+status: true
+dependencies:
+  config:
+    - taxonomy.vocabulary.location
+id: taxonomy_term.location.default
+targetEntityType: taxonomy_term
+bundle: location
+mode: default
+content: {  }
+hidden:
+  description: true
+  langcode: true

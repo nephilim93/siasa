@@ -1,0 +1,27 @@
+uuid: 680e846b-83e8-4551-a585-981df77013f1
+langcode: es
+status: true
+dependencies:
+  config:
+    - field.storage.user.field_csv
+  module:
+    - file
+    - user
+id: user.user.field_csv
+field_name: field_csv
+entity_type: user
+bundle: user
+label: CSV
+description: ''
+required: false
+translatable: false
+default_value: {  }
+default_value_callback: ''
+settings:
+  file_directory: '[date:custom:Y]-[date:custom:m]'
+  file_extensions: csv
+  max_filesize: ''
+  description_field: false
+  handler: 'default:file'
+  handler_settings: {  }
+field_type: file

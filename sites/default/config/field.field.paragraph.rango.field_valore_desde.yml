@@ -1,0 +1,19 @@
+uuid: f7523b00-3966-4afe-8fde-8590e81fde4d
+langcode: es
+status: true
+dependencies:
+  config:
+    - field.storage.paragraph.field_valore_desde
+    - paragraphs.paragraphs_type.rango
+id: paragraph.rango.field_valore_desde
+field_name: field_valore_desde
+entity_type: paragraph
+bundle: rango
+label: Desde
+description: ''
+required: false
+translatable: false
+default_value: {  }
+default_value_callback: ''
+settings: {  }
+field_type: string

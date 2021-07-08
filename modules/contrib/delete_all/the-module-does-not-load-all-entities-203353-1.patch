@@ -1,0 +1,84 @@
+From fa1ce0a568afcbeb4c72eae60b3b3710a093d09d Mon Sep 17 00:00:00 2001
+From: Miloš Rakočević <milos@websolutions.hr>
+Date: Wed, 8 Apr 2020 12:31:57 +0200
+Subject: [PATCH] The module does not load all entities. #Issue 203353
+
+---
+ src/Controller/EntityDeleteController.php | 22 +++++++++++++---------
+ 1 file changed, 13 insertions(+), 9 deletions(-)
+
+diff --git a/src/Controller/EntityDeleteController.php b/src/Controller/EntityDeleteController.php
+index 71ceaad..5b006f2 100644
+--- a/src/Controller/EntityDeleteController.php
++++ b/src/Controller/EntityDeleteController.php
+@@ -2,12 +2,13 @@
+ 
+ namespace Drupal\delete_all\Controller;
+ 
+-use Drupal\delete_all\Controller\DeleteControllerBase;
++use Drupal;
+ 
+ /**
+  * Returns responses for devel module routes.
+  */
+ class EntityDeleteController extends DeleteControllerBase {
++
+     /**
+      * Get ids of the entities to delete.
+      *
+@@ -23,23 +24,24 @@ class EntityDeleteController extends DeleteControllerBase {
+      * @return array
+      *   Array of ids of entities to delete.
+      */
+-    public function getEntitiesToDelete($entity_type, $bundle_type = false, $entity_info) {
++    public function getEntitiesToDelete($entity_type, $bundle_type = FALSE, $entity_info) {
+         $entities_to_delete = [];
+ 
+         // Delete content by entity type.
+         if ($entity_type !== FALSE) {
+ 
+ 
+-            $query = \Drupal::entityQuery($entity_type);
++            $query = Drupal::entityQuery($entity_type)->accessCheck(FALSE);
+ 
+-            if ($bundle_type)
++            if ($bundle_type) {
+                 $query->condition($entity_info[$entity_type]['entity_bundle'], $bundle_type);
++            }
+ 
+             $to_delete = $query->execute();
+         }
+         // Can't delete content of all entities
+         else {
+-                $to_delete = [];
++            $to_delete = [];
+         }
+ 
+         return $to_delete;
+@@ -50,9 +52,12 @@ class EntityDeleteController extends DeleteControllerBase {
+      */
+     public function getEntitiesDeleteBatch($entities_to_delete = FALSE, $entity_type) {
+         // Define batch.
+-        $batch = [
++        return [
+             'operations' => [
+-                ['delete_all_entities_batch_delete', [$entities_to_delete, $entity_type]],
++                [
++                    'delete_all_entities_batch_delete',
++                    [$entities_to_delete, $entity_type],
++                ],
+             ],
+             'finished' => 'delete_all_entities_batch_delete_finished',
+             'title' => $this->t('Deleting entities'),
+@@ -60,7 +65,6 @@ class EntityDeleteController extends DeleteControllerBase {
+             'progress_message' => $this->t('Deleting entities...'),
+             'error_message' => $this->t('Entity deletion has encountered an error.'),
+         ];
+-
+-        return $batch;
+     }
++
+ }
+-- 
+2.17.1
+

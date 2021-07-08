@@ -1,0 +1,31 @@
+uuid: 4b92279c-ecb4-4c49-974f-6fd0421b2f20
+langcode: es
+status: true
+dependencies:
+  config:
+    - field.storage.user.field_rango_de_etiquetas
+    - paragraphs.paragraphs_type.rango
+  module:
+    - entity_reference_revisions
+    - user
+id: user.user.field_rango_de_etiquetas
+field_name: field_rango_de_etiquetas
+entity_type: user
+bundle: user
+label: 'Rango de Etiquetas'
+description: ''
+required: false
+translatable: false
+default_value: {  }
+default_value_callback: ''
+settings:
+  handler: 'default:paragraph'
+  handler_settings:
+    negate: 0
+    target_bundles:
+      rango: rango
+    target_bundles_drag_drop:
+      rango:
+        enabled: true
+        weight: 2
+field_type: entity_reference_revisions

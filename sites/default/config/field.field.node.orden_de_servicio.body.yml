@@ -1,0 +1,23 @@
+uuid: b6e4e150-08e8-4d09-a892-c9abd90e671b
+langcode: es
+status: true
+dependencies:
+  config:
+    - field.storage.node.body
+    - node.type.orden_de_servicio
+  module:
+    - text
+id: node.orden_de_servicio.body
+field_name: body
+entity_type: node
+bundle: orden_de_servicio
+label: Body
+description: ''
+required: false
+translatable: true
+default_value: {  }
+default_value_callback: ''
+settings:
+  display_summary: true
+  required_summary: false
+field_type: text_with_summary

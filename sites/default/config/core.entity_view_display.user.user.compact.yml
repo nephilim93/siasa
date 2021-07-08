@@ -1,0 +1,43 @@
+uuid: 6bc7db54-cc01-4d70-84cc-cbcd7c9a7805
+langcode: es
+status: true
+dependencies:
+  config:
+    - core.entity_view_mode.user.compact
+    - field.field.user.user.field_csv
+    - field.field.user.user.field_direccion
+    - field.field.user.user.field_id
+    - field.field.user.user.field_rango_de_etiquetas
+    - field.field.user.user.field_telefono
+    - field.field.user.user.user_picture
+    - image.style.thumbnail
+  module:
+    - image
+    - user
+_core:
+  default_config_hash: '-cLsS3M3JycipXQt9rEb81_HxKneReoGuRh8ijcOPXs'
+id: user.user.compact
+targetEntityType: user
+bundle: user
+mode: compact
+content:
+  user_picture:
+    type: image
+    weight: 0
+    region: content
+    settings:
+      image_style: thumbnail
+      image_link: content
+    third_party_settings: {  }
+    label: hidden
+hidden:
+  entity_print_view_epub: true
+  entity_print_view_pdf: true
+  entity_print_view_word_docx: true
+  field_csv: true
+  field_direccion: true
+  field_id: true
+  field_rango_de_etiquetas: true
+  field_telefono: true
+  langcode: true
+  member_for: true

@@ -1,0 +1,9 @@
+uuid: a1524a12-5051-41ba-8d49-72369c0bf471
+langcode: es
+status: true
+dependencies: {  }
+id: vero
+label: Vero
+weight: 4
+is_admin: null
+permissions: {  }

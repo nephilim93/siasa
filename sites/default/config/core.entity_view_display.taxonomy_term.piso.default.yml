@@ -1,0 +1,14 @@
+uuid: ff76b8e6-c58b-4b94-bcb4-3b122354ffb7
+langcode: es
+status: true
+dependencies:
+  config:
+    - taxonomy.vocabulary.piso
+id: taxonomy_term.piso.default
+targetEntityType: taxonomy_term
+bundle: piso
+mode: default
+content: {  }
+hidden:
+  description: true
+  langcode: true

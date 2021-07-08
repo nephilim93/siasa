@@ -1,0 +1,5 @@
+resave_all_nodes.toolbar_menu:
+  parent: system.admin_config_development
+  title: 'Resave All Nodes'
+  description: 'Resave all nodes of selected types.'
+  route_name: resave_all_nodes.form

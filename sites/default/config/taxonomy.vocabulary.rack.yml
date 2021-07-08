@@ -1,0 +1,8 @@
+uuid: 6645f1f2-0b38-41d4-9ce4-0bbc1de27777
+langcode: es
+status: true
+dependencies: {  }
+name: Rack
+vid: rack
+description: ''
+weight: 0

@@ -1,0 +1,11 @@
+uuid: 594cf363-4bbc-4566-9c4c-79e4415aff64
+langcode: es
+status: true
+dependencies:
+  config:
+    - taxonomy.vocabulary.in_out_destroy
+id: taxonomy_term.in_out_destroy
+target_entity_type_id: taxonomy_term
+target_bundle: in_out_destroy
+default_langcode: site_default
+language_alterable: false

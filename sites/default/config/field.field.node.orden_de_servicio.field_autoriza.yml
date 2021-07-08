@@ -1,0 +1,19 @@
+uuid: a42da012-b619-490d-84ce-2a29a80323be
+langcode: es
+status: true
+dependencies:
+  config:
+    - field.storage.node.field_autoriza
+    - node.type.orden_de_servicio
+id: node.orden_de_servicio.field_autoriza
+field_name: field_autoriza
+entity_type: node
+bundle: orden_de_servicio
+label: Autoriza
+description: ''
+required: false
+translatable: false
+default_value: {  }
+default_value_callback: ''
+settings: {  }
+field_type: string

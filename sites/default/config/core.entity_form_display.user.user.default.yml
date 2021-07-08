@@ -1,0 +1,84 @@
+uuid: 1d98bd6b-c4c0-45b5-9a94-10153cc9e6ba
+langcode: es
+status: true
+dependencies:
+  config:
+    - field.field.user.user.field_csv
+    - field.field.user.user.field_direccion
+    - field.field.user.user.field_id
+    - field.field.user.user.field_rango_de_etiquetas
+    - field.field.user.user.field_telefono
+    - field.field.user.user.user_picture
+    - image.style.thumbnail
+  module:
+    - address
+    - file
+    - image
+    - paragraphs
+    - telephone
+    - user
+_core:
+  default_config_hash: K-1rBM8mTIkFp9RqOC2tMRUukOQ1xbRCfSKK8dEddnA
+id: user.user.default
+targetEntityType: user
+bundle: user
+mode: default
+content:
+  account:
+    weight: 0
+    region: content
+    settings: {  }
+    third_party_settings: {  }
+  field_csv:
+    weight: 6
+    settings:
+      progress_indicator: throbber
+    third_party_settings: {  }
+    type: file_generic
+    region: content
+  field_direccion:
+    weight: 2
+    settings: {  }
+    third_party_settings: {  }
+    type: address_default
+    region: content
+  field_id:
+    weight: 1
+    settings:
+      size: 60
+      placeholder: ''
+    third_party_settings: {  }
+    type: string_textfield
+    region: content
+  field_rango_de_etiquetas:
+    type: entity_reference_paragraphs
+    weight: 7
+    settings:
+      title: Paragraph
+      title_plural: Paragraphs
+      edit_mode: open
+      add_mode: dropdown
+      form_display_mode: default
+      default_paragraph_type: ''
+    third_party_settings: {  }
+    region: content
+  field_telefono:
+    weight: 3
+    settings:
+      placeholder: ''
+    third_party_settings: {  }
+    type: telephone_default
+    region: content
+  user_picture:
+    type: image_image
+    settings:
+      progress_indicator: throbber
+      preview_image_style: thumbnail
+    third_party_settings: {  }
+    weight: 4
+    region: content
+hidden:
+  contact: true
+  langcode: true
+  language: true
+  timezone: true

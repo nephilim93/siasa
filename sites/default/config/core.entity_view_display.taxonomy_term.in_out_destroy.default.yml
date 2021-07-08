@@ -1,0 +1,14 @@
+uuid: 8099f124-5aee-40b0-9651-622a110a2b80
+langcode: es
+status: true
+dependencies:
+  config:
+    - taxonomy.vocabulary.in_out_destroy
+id: taxonomy_term.in_out_destroy.default
+targetEntityType: taxonomy_term
+bundle: in_out_destroy
+mode: default
+content: {  }
+hidden:
+  description: true
+  langcode: true

@@ -1,0 +1,28 @@
+uuid: d3c2eee1-32a3-4fa7-bba2-cfb738164742
+langcode: es
+status: true
+dependencies:
+  config:
+    - field.storage.node.field_cajas_a_recoger
+    - node.type.caja
+    - node.type.orden_de_servicio
+id: node.orden_de_servicio.field_cajas_a_recoger
+field_name: field_cajas_a_recoger
+entity_type: node
+bundle: orden_de_servicio
+label: 'Cajas a Recoger'
+description: ''
+required: false
+translatable: false
+default_value: {  }
+default_value_callback: ''
+settings:
+  handler: 'default:node'
+  handler_settings:
+    target_bundles:
+      caja: caja
+    sort:
+      field: _none
+    auto_create: false
+    auto_create_bundle: ''
+field_type: entity_reference

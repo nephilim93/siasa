@@ -1,0 +1,14 @@
+uuid: 248c77ac-21a9-49f2-924e-08a38b8011b3
+langcode: es
+status: true
+dependencies:
+  config:
+    - taxonomy.vocabulary.rack
+id: taxonomy_term.rack.default
+targetEntityType: taxonomy_term
+bundle: rack
+mode: default
+content: {  }
+hidden:
+  description: true
+  langcode: true

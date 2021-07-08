@@ -1,0 +1,21 @@
+uuid: df398284-2521-4a27-91c8-4272aea3d223
+langcode: es
+status: true
+dependencies:
+  config:
+    - field.storage.node.field_update_migracion
+    - node.type.caja
+  module:
+    - datetime
+id: node.caja.field_update_migracion
+field_name: field_update_migracion
+entity_type: node
+bundle: caja
+label: 'Update Migracion'
+description: ''
+required: false
+translatable: false
+default_value: {  }
+default_value_callback: ''
+settings: {  }
+field_type: datetime

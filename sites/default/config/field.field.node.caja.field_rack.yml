@@ -1,0 +1,29 @@
+uuid: 12a7ef79-df3e-4f21-abd6-3c7f98477e22
+langcode: es
+status: true
+dependencies:
+  config:
+    - field.storage.node.field_rack
+    - node.type.caja
+    - taxonomy.vocabulary.rack
+id: node.caja.field_rack
+field_name: field_rack
+entity_type: node
+bundle: caja
+label: Rack
+description: ''
+required: false
+translatable: false
+default_value: {  }
+default_value_callback: ''
+settings:
+  handler: 'default:taxonomy_term'
+  handler_settings:
+    target_bundles:
+      rack: rack
+    sort:
+      field: name
+      direction: asc
+    auto_create: false
+    auto_create_bundle: ''
+field_type: entity_reference

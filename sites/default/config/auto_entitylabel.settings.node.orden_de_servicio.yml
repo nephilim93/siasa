@@ -1,0 +1,9 @@
+status: 1
+pattern: 'Orden de Servicio: [node:field_id_orden:value]'
+escape: false
+preserve_titles: false
+save: 0
+chunk: '50'
+dependencies:
+  config:
+    - node.type.orden_de_servicio

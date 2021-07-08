@@ -1,0 +1,6 @@
+name: soluciones-integrales-de-archivo-sa
+recipe: pantheon
+config:
+  framework: drupal8
+  site: soluciones-integrales-de-archivo-sa
+  id: 6ed9d287-1fcc-4e7a-8a02-51d1f50a0308

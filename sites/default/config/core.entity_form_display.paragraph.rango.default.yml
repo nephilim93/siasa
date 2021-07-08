@@ -1,0 +1,32 @@
+uuid: 99e83f7b-6aba-40af-8124-59050364f990
+langcode: es
+status: true
+dependencies:
+  config:
+    - field.field.paragraph.rango.field_valore_desde
+    - field.field.paragraph.rango.field_valore_hasta
+    - paragraphs.paragraphs_type.rango
+id: paragraph.rango.default
+targetEntityType: paragraph
+bundle: rango
+mode: default
+content:
+  field_valore_desde:
+    weight: 4
+    settings:
+      size: 60
+      placeholder: ''
+    third_party_settings: {  }
+    type: string_textfield
+    region: content
+  field_valore_hasta:
+    weight: 5
+    settings:
+      size: 60
+      placeholder: ''
+    third_party_settings: {  }
+    type: string_textfield
+    region: content
+hidden:
+  created: true
+  status: true

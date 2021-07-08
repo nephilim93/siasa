@@ -1,0 +1,23 @@
+uuid: c2d70f81-d13e-43e8-a33e-d8373729ce2f
+langcode: es
+status: true
+dependencies:
+  module:
+    - file
+    - user
+id: user.field_csv
+field_name: field_csv
+entity_type: user
+type: file
+settings:
+  display_field: false
+  display_default: false
+  uri_scheme: public
+  target_type: file
+module: file
+locked: false
+cardinality: 1
+translatable: true
+indexes: {  }
+persist_with_no_fields: false
+custom_storage: false

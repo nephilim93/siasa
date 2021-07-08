@@ -1,0 +1,11 @@
+uuid: 9931e864-7440-48f7-840b-76d9d2ae3902
+langcode: es
+status: true
+dependencies:
+  config:
+    - taxonomy.vocabulary.location
+id: taxonomy_term.location
+target_entity_type_id: taxonomy_term
+target_bundle: location
+default_langcode: site_default
+language_alterable: false

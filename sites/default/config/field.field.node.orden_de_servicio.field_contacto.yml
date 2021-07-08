@@ -1,0 +1,19 @@
+uuid: 51eff91b-82ff-4cc9-9915-7f3ecdc3dd56
+langcode: es
+status: true
+dependencies:
+  config:
+    - field.storage.node.field_contacto
+    - node.type.orden_de_servicio
+id: node.orden_de_servicio.field_contacto
+field_name: field_contacto
+entity_type: node
+bundle: orden_de_servicio
+label: Contacto
+description: ''
+required: false
+translatable: false
+default_value: {  }
+default_value_callback: ''
+settings: {  }
+field_type: string

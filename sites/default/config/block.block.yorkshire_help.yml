@@ -1,0 +1,22 @@
+uuid: c82a25d5-f1e0-4de8-adce-fefc6c3a240a
+langcode: es
+status: true
+dependencies:
+  module:
+    - help
+  theme:
+    - yorkshire
+_core:
+  default_config_hash: 8I8iACSa0sKO3k3jlvUG1ge52rfcKX7USJAQYnzuBgg
+id: yorkshire_help
+theme: yorkshire
+region: content
+weight: -30
+provider: null
+plugin: help_block
+settings:
+  id: help_block
+  label: Ayuda
+  provider: help
+  label_display: '0'
+visibility: {  }

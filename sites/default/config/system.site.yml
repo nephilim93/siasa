@@ -1,0 +1,15 @@
+uuid: 3c1789e5-b3bf-44b0-bead-a5e9f9e57eee
+name: 'Soluciones Integrales de Archivo SA'
+mail: jmac.guerra@gmail.com
+slogan: ''
+page:
+  403: ''
+  404: ''
+  front: /cajas
+admin_compact_mode: false
+weight_select_max: 100
+langcode: es
+default_langcode: es
+_core:
+  default_config_hash: yTxtFqBHnEWxQswuWvkjE8mKw2t8oKuCL1q8KnfHuGE
+mail_notification: ''

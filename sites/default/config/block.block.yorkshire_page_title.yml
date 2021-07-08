@@ -1,0 +1,20 @@
+uuid: 63fdb5c0-f5cd-4a2e-ae16-365439b12ff7
+langcode: es
+status: true
+dependencies:
+  theme:
+    - yorkshire
+_core:
+  default_config_hash: 7rR9chwXvdM2H8OYMAYx9Zj3GGlPMrZp_M3ZA4thYTk
+id: yorkshire_page_title
+theme: yorkshire
+region: content
+weight: -50
+provider: null
+plugin: page_title_block
+settings:
+  id: page_title_block
+  label: 'Título de la página'
+  provider: core
+  label_display: '0'
+visibility: {  }

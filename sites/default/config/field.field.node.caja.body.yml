@@ -1,0 +1,23 @@
+uuid: 9c2c83d6-84f7-40f5-adbb-d39765ebb872
+langcode: es
+status: true
+dependencies:
+  config:
+    - field.storage.node.body
+    - node.type.caja
+  module:
+    - text
+id: node.caja.body
+field_name: body
+entity_type: node
+bundle: caja
+label: Descripcion
+description: ''
+required: false
+translatable: true
+default_value: {  }
+default_value_callback: ''
+settings:
+  display_summary: true
+  required_summary: false
+field_type: text_with_summary

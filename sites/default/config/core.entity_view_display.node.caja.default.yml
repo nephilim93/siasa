@@ -1,0 +1,99 @@
+uuid: 80237e34-f33e-4efa-82e5-4aca42378ec9
+langcode: es
+status: true
+dependencies:
+  config:
+    - field.field.node.caja.body
+    - field.field.node.caja.field_cliente
+    - field.field.node.caja.field_estado
+    - field.field.node.caja.field_id
+    - field.field.node.caja.field_id_cliente
+    - field.field.node.caja.field_location
+    - field.field.node.caja.field_piso
+    - field.field.node.caja.field_rack
+    - field.field.node.caja.field_update_migracion
+    - node.type.caja
+  module:
+    - datetime
+    - text
+    - user
+id: node.caja.default
+targetEntityType: node
+bundle: caja
+mode: default
+content:
+  body:
+    label: hidden
+    type: text_default
+    weight: 1
+    settings: {  }
+    third_party_settings: {  }
+    region: content
+  field_estado:
+    weight: 6
+    label: above
+    settings:
+      link: false
+    third_party_settings: {  }
+    type: entity_reference_label
+    region: content
+  field_id:
+    weight: 8
+    label: above
+    settings:
+      link_to_entity: false
+    third_party_settings: {  }
+    type: string
+    region: content
+  field_id_cliente:
+    weight: 3
+    label: above
+    settings:
+      link_to_entity: false
+    third_party_settings: {  }
+    type: string
+    region: content
+  field_location:
+    weight: 7
+    label: above
+    settings:
+      link: false
+    third_party_settings: {  }
+    type: entity_reference_label
+    region: content
+  field_piso:
+    weight: 5
+    label: above
+    settings:
+      link: false
+    third_party_settings: {  }
+    type: entity_reference_label
+    region: content
+  field_rack:
+    weight: 4
+    label: above
+    settings:
+      link: false
+    third_party_settings: {  }
+    type: entity_reference_label
+    region: content
+  field_update_migracion:
+    weight: 9
+    label: above
+    settings:
+      format_type: medium
+      timezone_override: ''
+    third_party_settings: {  }
+    type: datetime_default
+    region: content
+  links:
+    weight: 0
+    region: content
+    settings: {  }
+    third_party_settings: {  }
+hidden:
+  entity_print_view_epub: true
+  entity_print_view_pdf: true
+  entity_print_view_word_docx: true
+  field_cliente: true
+  langcode: true

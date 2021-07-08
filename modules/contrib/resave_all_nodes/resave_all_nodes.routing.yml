@@ -1,0 +1,7 @@
+resave_all_nodes.form:
+  path: '/admin/config/development/resave-all-nodes'
+  defaults:
+    _form: '\Drupal\resave_all_nodes\Form\ResaveAllNodesForm'
+    _title: 'Resave All Nodes'
+  requirements:
+    _permission: 'resave all nodes'

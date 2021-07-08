@@ -1,0 +1,14 @@
+uuid: 94c32402-2ba1-41ee-9533-52e73c7ebff7
+langcode: es
+status: true
+dependencies:
+  config:
+    - user.role.admin_siasa
+  module:
+    - user
+id: user_remove_role_action.admin_siasa
+label: 'Elimina el rol Admin Siasa al(los) usuario(s) seleccionado(s)'
+type: user
+plugin: user_remove_role_action
+configuration:
+  rid: admin_siasa

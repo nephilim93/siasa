@@ -1,0 +1,11 @@
+uuid: 8d59a72a-ac78-45d0-b5f8-fd3dc8dc391f
+langcode: es
+status: true
+dependencies:
+  config:
+    - node.type.caja
+id: node.caja
+target_entity_type_id: node
+target_bundle: caja
+default_langcode: site_default
+language_alterable: false

@@ -1,0 +1,15 @@
+type: module
+name: Resave All Nodes
+description: This module provides a form and a Drush command both implementing Batch API to resave all nodes or all nodes of a selected type.
+package: Other
+core: 8.x
+core_version_requirement: ^8 || ^9
+configure: resave_all_nodes.form
+
+dependencies:
+  - drupal:node
+
+# Information added by Drupal.org packaging script on 2020-05-25
+version: '8.x-1.0-alpha2'
+project: 'resave_all_nodes'
+datestamp: 1590400671

@@ -1,0 +1,10 @@
+uuid: 2493d3b6-bf83-4682-af33-d6ed4dfaa152
+langcode: es
+status: true
+dependencies: {  }
+id: rango
+label: Rango
+icon_uuid: null
+icon_default: null
+description: ''
+behavior_plugins: {  }

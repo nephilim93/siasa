@@ -1,0 +1,14 @@
+uuid: ac69959e-fe9d-4e5f-9dd7-cf5d3dacd2ef
+langcode: es
+status: true
+dependencies:
+  config:
+    - user.role.vero
+  module:
+    - user
+id: user_remove_role_action.vero
+label: 'Elimina el rol Vero al(los) usuario(s) seleccionado(s)'
+type: user
+plugin: user_remove_role_action
+configuration:
+  rid: vero
